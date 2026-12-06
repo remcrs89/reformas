@@ -28,10 +28,9 @@
   .nav-cta:hover{background:var(--amarillo2)}
 
   /* HERO */
-  .hero{min-height:100vh;background:var(--negro);display:flex;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden}
-  .hero::before{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,#1a1a00 0%,#2a2000 50%,#0a0a0a 100%);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
-  .hero-badge{display:inline-block;background:var(--amarillo);color:var(--negro);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:4px;margin-bottom:20px}
+  .hero{min-height:100vh;background:var(--negro);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden;gap:40px}
   .hero-content{position:relative;z-index:2;max-width:600px}
+  .hero-badge{display:inline-block;background:var(--amarillo);color:var(--negro);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:4px;margin-bottom:20px}
   .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,8vw,96px);line-height:0.95;color:var(--blanco);margin-bottom:8px}
   .hero h1 span{color:var(--amarillo);display:block}
   .hero p{font-size:18px;color:#aaa;margin:20px 0 36px;line-height:1.6;max-width:480px}
@@ -43,6 +42,19 @@
   .hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:40px;border-top:1px solid #222}
   .stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--amarillo);line-height:1}
   .stat-txt{font-size:13px;color:#888;margin-top:4px}
+
+  /* HERO GALLERY PREVIEW */
+  .hero-gallery-preview{position:relative;z-index:2}
+  .hero-gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;border-radius:16px;overflow:hidden;cursor:pointer;max-height:480px}
+  .hero-gallery-grid .hg-item{overflow:hidden;position:relative;background:#1a1a1a}
+  .hero-gallery-grid .hg-item:first-child{grid-row:span 2}
+  .hero-gallery-grid .hg-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;display:block}
+  .hero-gallery-grid .hg-item:hover img{transform:scale(1.05)}
+  .hg-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background 0.3s;display:flex;align-items:center;justify-content:center}
+  .hero-gallery-grid:hover .hg-overlay{background:rgba(0,0,0,0.3)}
+  .hg-more{position:absolute;bottom:0;right:0;background:var(--amarillo);color:var(--negro);font-weight:700;font-size:13px;padding:10px 16px;border-radius:0;letter-spacing:1px}
+  .hg-ver-todo{display:block;text-align:center;margin-top:12px;color:#aaa;font-size:13px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:color 0.2s}
+  .hg-ver-todo:hover{color:var(--amarillo)}
 
   /* SECTION BASE */
   section{padding:80px 5%}
@@ -61,7 +73,6 @@
   .valor-txt h4{font-weight:700;font-size:16px;color:var(--blanco);margin-bottom:4px}
   .valor-txt p{font-size:14px;color:#888;line-height:1.5}
   .sobre-img-box{background:var(--gris2);border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px solid #333;font-size:14px;color:#555;font-weight:600}
-  /* Para añadir foto real: reemplaza el div.sobre-img-box por <img src="tu-foto.jpg" style="width:100%;border-radius:12px"> */
   .exp-badge{position:absolute;bottom:16px;right:16px;background:var(--amarillo);color:var(--negro);font-family:'Bebas Neue',sans-serif;font-size:42px;width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;flex-direction:column;text-align:center}
   .exp-badge small{font-family:'Barlow',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;line-height:1}
 
@@ -74,17 +85,27 @@
   .serv-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--blanco);margin-bottom:8px}
   .serv-desc{font-size:14px;color:#888;line-height:1.6}
 
+  /* GALERÍA SECTION */
+  .galeria-section{background:var(--negro)}
+  .galeria-section .sec-title{color:var(--blanco)}
+  .galeria-section .sec-sub{color:#aaa}
+  .galeria-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:48px}
+  .galeria-item{overflow:hidden;border-radius:10px;cursor:pointer;position:relative;aspect-ratio:4/3;background:#1a1a1a}
+  .galeria-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+  .galeria-item:hover img{transform:scale(1.08)}
+  .galeria-item-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background 0.3s;display:flex;align-items:center;justify-content:center}
+  .galeria-item:hover .galeria-item-overlay{background:rgba(0,0,0,0.4)}
+  .galeria-zoom{opacity:0;font-size:32px;transition:opacity 0.3s}
+  .galeria-item:hover .galeria-zoom{opacity:1}
+
   /* PROYECTOS */
   .proyectos{background:var(--gris3)}
-  .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
+  .galeria-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}
   .proyecto-card{background:var(--blanco);border-radius:12px;overflow:hidden;border:1px solid #e0e0e0}
   .proyecto-imgs{display:grid;grid-template-columns:1fr 1fr;height:200px}
-  .proyecto-img{background:#ddd;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999;font-weight:600;position:relative}
-  /* Para añadir fotos reales: <img src="antes.jpg" style="width:100%;height:100%;object-fit:cover"> */
-  .proyecto-img.antes{background:#e8e0d0}
-  .proyecto-img.antes::after{content:'ANTES';position:absolute;top:8px;left:8px;background:#666;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px}
-  .proyecto-img.despues{background:#d0e8d0}
-  .proyecto-img.despues::after{content:'DESPUÉS';position:absolute;top:8px;right:8px;background:var(--amarillo);color:var(--negro);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px}
+  .proyecto-img{background:#ddd;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999;font-weight:600;position:relative;overflow:hidden}
+  .proyecto-img.antes::after{content:'ANTES';position:absolute;top:8px;left:8px;background:#666;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;z-index:1}
+  .proyecto-img.despues::after{content:'DESPUÉS';position:absolute;top:8px;right:8px;background:var(--amarillo);color:var(--negro);font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;z-index:1}
   .proyecto-info{padding:16px}
   .proyecto-info h4{font-weight:700;font-size:16px;margin-bottom:4px}
   .proyecto-info p{font-size:13px;color:var(--txt2)}
@@ -127,9 +148,6 @@
   .contacto-info h4{font-weight:700;font-size:16px;margin-bottom:4px}
   .contacto-info p,.contacto-info a{font-size:15px;color:var(--txt2)}
   .contacto-info a:hover{color:var(--amarillo)}
-  .mapa-placeholder{background:#ddd;border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;border:2px dashed #ccc;flex-direction:column;gap:8px}
-  .mapa-placeholder p{font-size:14px;color:#888;font-weight:600}
-  .mapa-placeholder small{font-size:12px;color:#aaa;text-align:center;padding:0 20px}
 
   /* FOOTER */
   footer{background:var(--negro);color:#666;padding:40px 5%;border-top:2px solid var(--amarillo)}
@@ -153,13 +171,32 @@
   .wa-pulse{position:absolute;top:0;right:0;width:18px;height:18px;background:#ff4444;border-radius:50%;border:2px solid var(--negro);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 
+  /* LIGHTBOX */
+  .lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.95);align-items:center;justify-content:center}
+  .lightbox.active{display:flex}
+  .lb-img-wrap{position:relative;max-width:90vw;max-height:85vh;display:flex;align-items:center;justify-content:center}
+  .lb-img-wrap img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:8px;display:block}
+  .lb-close{position:fixed;top:20px;right:28px;color:#fff;font-size:40px;cursor:pointer;line-height:1;z-index:10000;transition:color 0.2s}
+  .lb-close:hover{color:var(--amarillo)}
+  .lb-prev,.lb-next{position:fixed;top:50%;transform:translateY(-50%);color:#fff;font-size:48px;cursor:pointer;padding:12px;z-index:10000;transition:color 0.2s;user-select:none}
+  .lb-prev{left:12px}
+  .lb-next{right:12px}
+  .lb-prev:hover,.lb-next:hover{color:var(--amarillo)}
+  .lb-counter{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:#aaa;font-size:14px;letter-spacing:2px}
+
   /* RESPONSIVE */
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .hero-gallery-preview{display:none}
+  }
   @media(max-width:768px){
     .nav-links{display:none}
     .sobre-grid,.pres-layout,.contacto-grid,.footer-top{grid-template-columns:1fr}
     .hero-stats{gap:24px}
-    .exp-badge{width:70px;height:70px;font-size:32px}
-    .sobre-img-box{aspect-ratio:16/9}
+    .galeria-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:480px){
+    .galeria-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -171,6 +208,7 @@
   <div class="nav-links">
     <a href="#sobre">Nosotros</a>
     <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#opiniones">Opiniones</a>
     <a href="#contacto">Contacto</a>
@@ -186,7 +224,6 @@
     <p>Reformas integrales, cocinas, baños y mucho más. Rapidez, profesionalidad y precios justos en Teruel y provincia.</p>
     <div class="hero-btns">
       <a href="#presupuesto" class="btn-primary">📋 Pedir presupuesto gratis</a>
-      <!-- EDITAR: Cambia el número de teléfono en el enlace de abajo (formato: 34 + número sin el 0 inicial) -->
       <a href="https://wa.me/34643181562" class="btn-secondary" target="_blank">💬 WhatsApp directo</a>
     </div>
     <div class="hero-stats">
@@ -203,6 +240,26 @@
         <div class="stat-txt">Clientes satisfechos</div>
       </div>
     </div>
+  </div>
+
+  <!-- MINI GALERÍA HERO (lado derecho) -->
+  <div class="hero-gallery-preview">
+    <div class="hero-gallery-grid" onclick="openLightbox(0)">
+      <div class="hg-item">
+        <img src="despues-piso-teruel.jpg" alt="Reforma piso Teruel">
+        <div class="hg-overlay"></div>
+      </div>
+      <div class="hg-item">
+        <img src="despues-cocina-alcaniz.jpg" alt="Cocina Alcañiz">
+        <div class="hg-overlay"></div>
+      </div>
+      <div class="hg-item" style="position:relative">
+        <img src="despues-bano-ducha-obra.jpg" alt="Baño ducha obra">
+        <div class="hg-overlay"></div>
+        <div class="hg-more">VER TODO →</div>
+      </div>
+    </div>
+    <span class="hg-ver-todo" onclick="document.getElementById('galeria').scrollIntoView({behavior:'smooth'})">▼ Ver galería completa</span>
   </div>
 </section>
 
@@ -238,10 +295,8 @@
       </div>
     </div>
     <div style="position:relative;padding:10px">
-      <!-- EDITAR: Para poner una foto real del equipo, reemplaza este div por:
-           <img src="foto-equipo.jpg" alt="Equipo Cristian Reformas" style="width:100%;border-radius:12px;display:block"> -->
       <div style="position:relative;max-width:320px;margin:0 auto">
-        <video autoplay muted loop playsinline
+        <video autoplay muted loop playsinline poster="despues-piso-teruel.jpg"
           style="width:100%;height:480px;object-fit:cover;border-radius:12px;display:block">
           <source src="video-equipo.mp4" type="video/mp4">
         </video>
@@ -277,11 +332,144 @@
       <div class="serv-title">Pintura</div>
       <p class="serv-desc">Pintamos interiores y exteriores con acabados de calidad. Microcemento y otras técnicas decorativas.</p>
     </div>
-
     <div class="servicio-card">
       <span class="serv-icon">🪟</span>
       <div class="serv-title">Suelos y alicatados</div>
       <p class="serv-desc">Colocación de todo tipo de suelos: gres, parquet, vinílico, mármol y más.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERÍA ===================== -->
+<section class="galeria-section" id="galeria">
+  <div class="sec-label">Nuestros trabajos</div>
+  <h2 class="sec-title">Galería de obras</h2>
+  <p class="sec-sub">Resultados reales de nuestros clientes en Teruel y provincia.</p>
+  <div class="galeria-grid" id="galeriaGrid">
+    <!-- Fotos existentes -->
+    <div class="galeria-item" onclick="openLightbox(0)">
+      <img src="despues-piso-teruel.jpg" alt="Reforma piso Teruel" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(1)">
+      <img src="despues-cocina-alcaniz.jpg" alt="Cocina Alcañiz" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(2)">
+      <img src="despues-bano-ducha-obra.jpg" alt="Baño ducha obra" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(3)">
+      <img src="antes-piso-teruel.jpg" alt="Piso Teruel antes" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(4)">
+      <img src="antes-cocina-alcaniz.jpg" alt="Cocina Alcañiz antes" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(5)">
+      <img src="antes-bano-ducha-obra.jpg" alt="Baño antes" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(6)">
+      <img src="1.jpeg" alt="Obra terminada 1" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(7)">
+      <img src="2.jpeg" alt="Obra terminada 2" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(8)">
+      <img src="3.jpeg" alt="Obra terminada 3" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(9)">
+      <img src="4.jpeg" alt="Obra terminada 4" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(10)">
+      <img src="5.jpeg" alt="Obra terminada 5" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(11)">
+      <img src="6.jpeg" alt="Obra terminada 6" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(12)">
+      <img src="7.jpeg" alt="Obra terminada 7" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(13)">
+      <img src="8.jpeg" alt="Obra terminada 8" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(14)">
+      <img src="9.jpeg" alt="Obra terminada 9" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(15)">
+      <img src="10.jpeg" alt="Obra terminada 10" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(16)">
+      <img src="11.jpeg" alt="Obra terminada 11" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(17)">
+      <img src="12.jpeg" alt="Obra terminada 12" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(18)">
+      <img src="13.jpeg" alt="Obra terminada 13" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(19)">
+      <img src="14.jpeg" alt="Obra terminada 14" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(20)">
+      <img src="15.jpeg" alt="Obra terminada 15" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(21)">
+      <img src="16.jpeg" alt="Obra terminada 16" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(22)">
+      <img src="17.jpeg" alt="Obra terminada 17" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(23)">
+      <img src="18.jpeg" alt="Obra terminada 18" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(24)">
+      <img src="19.jpeg" alt="Obra terminada 19" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(25)">
+      <img src="20.jpeg" alt="Obra terminada 20" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(26)">
+      <img src="21.jpeg" alt="Obra terminada 21" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(27)">
+      <img src="22.jpeg" alt="Obra terminada 22" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(28)">
+      <img src="23.jpeg" alt="Obra terminada 23" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(29)">
+      <img src="24.jpeg" alt="Obra terminada 24" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
+    </div>
+    <div class="galeria-item" onclick="openLightbox(30)">
+      <img src="25.jpeg" alt="Obra terminada 25" loading="lazy">
+      <div class="galeria-item-overlay"><span class="galeria-zoom">🔍</span></div>
     </div>
   </div>
 </section>
@@ -291,16 +479,14 @@
   <div class="sec-label">Nuestro trabajo</div>
   <h2 class="sec-title">Proyectos realizados</h2>
   <p class="sec-sub">Algunos de nuestros trabajos recientes en Teruel y provincia.</p>
-  <div class="galeria">
-    <!-- EDITAR: Para añadir fotos reales, sustituye el div.proyecto-img por:
-         <img src="antes1.jpg" alt="Antes" style="width:100%;height:100%;object-fit:cover"> -->
+  <div class="galeria-proyectos">
     <div class="proyecto-card">
       <div class="proyecto-imgs">
         <div class="proyecto-img antes">
-          <img src="antes-piso-teruel.jpg" alt="Antes de la reforma integral del piso en Teruel" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="antes-piso-teruel.jpg" alt="Antes de la reforma integral del piso en Teruel" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <div class="proyecto-img despues">
-          <img src="despues-piso-teruel.jpg" alt="Después de la reforma integral del piso en Teruel" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="despues-piso-teruel.jpg" alt="Después de la reforma integral del piso en Teruel" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
       <div class="proyecto-info">
@@ -311,10 +497,10 @@
     <div class="proyecto-card">
       <div class="proyecto-imgs">
         <div class="proyecto-img antes">
-          <img src="antes-cocina-alcaniz.jpg" alt="Antes de la cocina moderna en Alcañiz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="antes-cocina-alcaniz.jpg" alt="Antes de la cocina moderna en Alcañiz" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <div class="proyecto-img despues">
-          <img src="despues-cocina-alcaniz.jpg" alt="Después de la cocina moderna en Alcañiz" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="despues-cocina-alcaniz.jpg" alt="Después de la cocina moderna en Alcañiz" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
       <div class="proyecto-info">
@@ -325,10 +511,10 @@
     <div class="proyecto-card">
       <div class="proyecto-imgs">
         <div class="proyecto-img antes">
-          <img src="antes-bano-ducha-obra.jpg" alt="Antes del baño con ducha de obra" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="antes-bano-ducha-obra.jpg" alt="Antes del baño con ducha de obra" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <div class="proyecto-img despues">
-          <img src="despues-bano-ducha-obra.jpg" alt="Después del baño con ducha de obra" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:0">
+          <img src="despues-bano-ducha-obra.jpg" alt="Después del baño con ducha de obra" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
       </div>
       <div class="proyecto-info">
@@ -344,7 +530,6 @@
   <div class="sec-label">Qué dicen de nosotros</div>
   <h2 class="sec-title">Opiniones de clientes</h2>
   <p class="sec-sub">La satisfacción de nuestros clientes es nuestro mejor aval.</p>
-  <!-- EDITAR: Sustituye los textos por reseñas reales de tus clientes -->
   <div class="reviews-grid">
     <div class="review-card">
       <div class="estrellas">★★★★★</div>
@@ -380,8 +565,6 @@
   <div class="sec-label">Sin compromiso</div>
   <h2 class="sec-title">Solicita tu presupuesto gratis</h2>
   <div class="pres-layout">
-    <!-- EDITAR: Para que el formulario envíe emails reales, necesitarás un servicio como Formspree.io
-         Cambia la acción del formulario: <form action="https://formspree.io/f/TU_ID" method="POST"> -->
     <form action="https://formspree.io/f/xbdqvgae" method="POST">
       <div class="form-grupo">
         <label>Nombre completo *</label>
@@ -414,11 +597,9 @@
     </form>
     <div class="pres-info">
       <h3>¿Por qué elegir Cristian Reformas?</h3>
-  
       <div class="pres-puntos">
         <div class="pres-punto">Presupuesto detallado y gratuito</div>
         <div class="pres-punto">Sin letra pequeña ni costes ocultos</div>
-        
         <div class="pres-punto">Garantía en todos los trabajos</div>
         <div class="pres-punto">Materiales de primera calidad</div>
       </div>
@@ -432,7 +613,6 @@
   <h2 class="sec-title">Contacto</h2>
   <div class="contacto-grid">
     <div>
-      <!-- EDITAR: Cambia el teléfono, email y dirección reales -->
       <div class="contacto-item">
         <div class="contacto-icon">📞</div>
         <div class="contacto-info">
@@ -470,8 +650,6 @@
       </div>
     </div>
     <div>
-      <!-- EDITAR: Para añadir Google Maps real, ve a maps.google.com, busca tu dirección,
-           haz clic en Compartir > Insertar mapa, y pega el código iframe aquí en lugar del div de abajo -->
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2971.8!2d-1.1065!3d40.3456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5e6e4b7b7b7b7b%3A0x7b7b7b7b7b7b7b7b!2sCalle%20Cofi%C3%B1o%2C%205%2C%2044002%20Teruel%2C%20Espa%C3%B1a!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses"
         width="100%" height="300"
@@ -505,6 +683,7 @@
     <div class="footer-col">
       <h5>Empresa</h5>
       <a href="#sobre">Sobre nosotros</a>
+      <a href="#galeria">Galería</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#presupuesto">Presupuesto gratis</a>
@@ -522,7 +701,6 @@
 </footer>
 
 <!-- ===================== WHATSAPP FLOTANTE ===================== -->
-<!-- EDITAR: Cambia el número de teléfono (formato: 34 + número sin el 0 inicial) -->
 <a class="wa-float" href="https://wa.me/34643181562" target="_blank" title="Contactar por WhatsApp">
   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -530,8 +708,90 @@
   <div class="wa-pulse"></div>
 </a>
 
-<script>
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <span class="lb-close" onclick="closeLightbox()">✕</span>
+  <span class="lb-prev" onclick="changeLb(-1)">‹</span>
+  <div class="lb-img-wrap">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <span class="lb-next" onclick="changeLb(1)">›</span>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
 
+<script>
+// ---- LIGHTBOX ----
+const galeriaImgs = [
+  {src:'despues-piso-teruel.jpg', alt:'Reforma piso Teruel'},
+  {src:'despues-cocina-alcaniz.jpg', alt:'Cocina Alcañiz'},
+  {src:'despues-bano-ducha-obra.jpg', alt:'Baño ducha obra'},
+  {src:'antes-piso-teruel.jpg', alt:'Piso Teruel antes'},
+  {src:'antes-cocina-alcaniz.jpg', alt:'Cocina Alcañiz antes'},
+  {src:'antes-bano-ducha-obra.jpg', alt:'Baño antes'},
+  {src:'1.jpeg', alt:'Obra terminada 1'},
+  {src:'2.jpeg', alt:'Obra terminada 2'},
+  {src:'3.jpeg', alt:'Obra terminada 3'},
+  {src:'4.jpeg', alt:'Obra terminada 4'},
+  {src:'5.jpeg', alt:'Obra terminada 5'},
+  {src:'6.jpeg', alt:'Obra terminada 6'},
+  {src:'7.jpeg', alt:'Obra terminada 7'},
+  {src:'8.jpeg', alt:'Obra terminada 8'},
+  {src:'9.jpeg', alt:'Obra terminada 9'},
+  {src:'10.jpeg', alt:'Obra terminada 10'},
+  {src:'11.jpeg', alt:'Obra terminada 11'},
+  {src:'12.jpeg', alt:'Obra terminada 12'},
+  {src:'13.jpeg', alt:'Obra terminada 13'},
+  {src:'14.jpeg', alt:'Obra terminada 14'},
+  {src:'15.jpeg', alt:'Obra terminada 15'},
+  {src:'16.jpeg', alt:'Obra terminada 16'},
+  {src:'17.jpeg', alt:'Obra terminada 17'},
+  {src:'18.jpeg', alt:'Obra terminada 18'},
+  {src:'19.jpeg', alt:'Obra terminada 19'},
+  {src:'20.jpeg', alt:'Obra terminada 20'},
+  {src:'21.jpeg', alt:'Obra terminada 21'},
+  {src:'22.jpeg', alt:'Obra terminada 22'},
+  {src:'23.jpeg', alt:'Obra terminada 23'},
+  {src:'24.jpeg', alt:'Obra terminada 24'},
+  {src:'25.jpeg', alt:'Obra terminada 25'},
+];
+
+let lbIndex = 0;
+
+function openLightbox(i) {
+  lbIndex = i;
+  updateLb();
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeLightboxOnBg(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+
+function changeLb(dir) {
+  lbIndex = (lbIndex + dir + galeriaImgs.length) % galeriaImgs.length;
+  updateLb();
+}
+
+function updateLb() {
+  const img = document.getElementById('lbImg');
+  img.src = galeriaImgs[lbIndex].src;
+  img.alt = galeriaImgs[lbIndex].alt;
+  document.getElementById('lbCounter').textContent = (lbIndex + 1) + ' / ' + galeriaImgs.length;
+}
+
+// Teclado
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+  if (e.key === 'ArrowRight') changeLb(1);
+  if (e.key === 'ArrowLeft') changeLb(-1);
+  if (e.key === 'Escape') closeLightbox();
+});
 </script>
 
 </body>
